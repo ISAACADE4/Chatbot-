@@ -1,0 +1,13 @@
+# Ignore the virtual environment folder
+env/
+venv/
+.venv/
+
+# Ignore compiled python files (the messy folder)
+__pycache__/
+*.pyc
+*.pkl
+*.pth
+
+# Ignore system files
+.DS_Store

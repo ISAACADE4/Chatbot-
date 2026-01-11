@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My BHU Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background-color: #282b30;
+            color: white;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #202326;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 1px solid #3e4146;
+            transition: background 0.3s ease;
+        }
+
+        .brand:hover {
+            background: #1a1c20;
+        }
+
+        .brand img {
+            width: 35px;
+            margin-right: 10px;
+            transition: transform 0.5s ease;
+        }
+
+        .brand:hover img {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .date {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: #dc3545;
+            font-size: 14px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .date::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .date:hover::before {
+            left: 100%;
+        }
+        
+        .date p { 
+            margin: 0; 
+            transition: transform 0.3s ease;
+        }
+        
+        .date:hover p {
+            transform: translateX(5px);
+        }
+
+        .menu a, .dropdown-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            color: #cfd8dc;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu a::before, .dropdown-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .menu a:hover::before, .dropdown-btn:hover::before {
+            left: 100%;
+        }
+
+        .menu a:hover, .dropdown-btn:hover {
+            background-color: #0d6efd;
+            color: white;
+            padding-left: 25px;
+        }
+
+        .dropdown-content {
+            display: none;
+            background-color: #1e2124;
+            transform-origin: top;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-content a {
+            padding-left: 40px;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-content a:hover {
+            border-left: 3px solid #0d6efd;
+            padding-left: 45px;
+            background-color: rgba(13, 110, 253, 0.1);
+        }
+
+        .arrow { 
+            transition: transform 0.3s ease; 
+            display: inline-block;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main {
+            margin-left: 250px;
+            padding: 20px;
+            transition: margin-left 0.3s ease, opacity 0.3s ease;
+        }
+
+        .topbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .topbar:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+        
+        .toggle-btn {
+            display: none; /* Hidden on desktop */
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 15px;
+            color: #333;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .toggle-btn:hover {
+            color: #0d6efd;
+            transform: scale(1.1);
+        }
+
+        .username {
+            color: #0d6efd;
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(13, 110, 253, 0.1);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.3); }
+            70% { box-shadow: 0 0 0 8px rgba(13, 110, 253, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+        }
+        
+        .username:hover {
+            transform: translateY(-2px);
+            background: rgba(13, 110, 253, 0.2);
+        }
+
+        /* --- CHAT INTERFACE --- */
+        .chat-container {
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            height: calc(100vh - 140px); /* Responsive height */
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeIn 0.7s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chat-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .chat-header:hover::after {
+            animation: shine 1.5s ease;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fb;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+            position: relative;
+            word-wrap: break-word;
+            animation: messageAppear 0.3s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        @keyframes messageAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bot-message {
+            background: #e9ecef;
+            color: #333;
+            border-bottom-left-radius: 2px;
+            align-self: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .bot-message::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 12px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #e9ecef;
+        }
+
+        .user-message {
+            background: #0d6efd;
+            color: white;
+            border-bottom-right-radius: 2px;
+            align-self: flex-end;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+        }
+        
+        .user-message::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 12px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 8px solid #0d6efd;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .input-area:focus-within {
+            box-shadow: 0 -2px 10px rgba(13, 110, 253, 0.1);
+            border-top: 1px solid #0d6efd;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+        
+        .input-area input:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .input-area button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background: #0d6efd;
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .input-area button:hover {
+            background: #084298;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+        }
+        
+        .input-area button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(13, 110, 253, 0.3);
+        }
+
+        /* --- LOADING ANIMATION --- */
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%); /* Hidden by default */
+            }
+            .sidebar.active {
+                transform: translateX(0); /* Slide in */
+                animation: slideIn 0.3s ease;
+            }
+            
+            @keyframes slideIn {
+                from { transform: translateX(-100%); }
+                to { transform: translateX(0); }
+            }
+            
+            .main {
+                margin-left: 0;
+            }
+            .toggle-btn {
+                display: block; /* Show hamburger */
+            }
+            .chat-container {
+                height: 80vh;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="brand">
+        <img src="https://mybhu.portal.binghamuni.edu.ng/assets/img/bhu.png" alt="Logo">
+        My BHU
+    </div>
+    <div class="date">
+        <p>2025 / 2026 Session</p>  
+    </div>
+
+    <div class="menu">    
+        <a href="#"> <i class="fas fa-tachometer-alt"></i> &nbsp; Dashboard</a>
+
+        <div class="dropdown-btn" onclick="toggleMenu('fees')">
+            <span><i class="fas fa-money-bill"></i> &nbsp; Fee Payments</span>
+            <span class="arrow" id="arrow-fees">▸</span>
+        </div>
+        <div class="dropdown-content" id="fees">
+            <a href="#">Payment Schedule</a>
+            <a href="#">My Payments</a>
+            <div class="dropdown-btn" onclick="toggleMenu('online')" style="padding-left: 20px; font-size: 14px;">
+                Online Payments <span class="arrow" id="arrow-online">▸</span>
+            </div>
+            <div class="dropdown-content" id="online" style="padding-left: 20px;">
+                <a href="#">Remita</a>
+            </div>
+        </div>
+
+        <div class="dropdown-btn" onclick="toggleMenu('academics')">
+             <span><i class="fas fa-book"></i> &nbsp; Academics</span>
+            <span class="arrow" id="arrow-academics">▸</span>
+        </div>
+        <div class="dropdown-content" id="academics">
+            <a href="#">Course Registration</a>
+            <a href="#">Exam Eligibility</a>
+            <a href="#">Results</a>
+        </div>
+
+        <div class="dropdown-btn" onclick="toggleMenu('hostel')">
+             <span><i class="fas fa-bed"></i> &nbsp; Accommodation</span>
+            <span class="arrow" id="arrow-hostel">▸</span>
+        </div>
+        <div class="dropdown-content" id="hostel">
+            <a href="#">Hostel Reservation</a>
+        </div>
+        
+        <a href="index.html" style="color: #0d6efd; font-weight: bold;">MyBHUAssistant</a>
+        <a href="#">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div style="display: flex; align-items: center;">
+            <div class="toggle-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <strong>My BHU Assistant</strong>
+        </div>
+        <span class="username" id="studentName">Loading...</span>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <i class="fas fa-robot"></i> School Virtual Assistant
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-message">
+                Hello 👋 I'm your BHU Assistant. How can I help you today?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Ask about fees, courses, or location..." autocomplete="off">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Dynamic Name Loading
+    document.getElementById("studentName").innerText = 
+        localStorage.getItem("studentName") || "Student"; 
+
+    // Sidebar Toggle
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        sidebar.classList.toggle("active");
+        
+        // Toggle main content margin when sidebar is active on mobile
+        if (window.innerWidth <= 768) {
+            const main = document.querySelector('.main');
+            if (sidebar.classList.contains('active')) {
+                main.style.opacity = '0.7';
+            } else {
+                main.style.opacity = '1';
+            }
+        }
+    }
+
+    // Dropdown Menu Logic with animation
+    function toggleMenu(id) {
+        const menu = document.getElementById(id);
+        const arrow = document.getElementById("arrow-" + id);
+        
+        // Check computed style to see if it's actually visible
+        const isVisible = window.getComputedStyle(menu).display === "block";
+
+        if (isVisible) {
+            // Animate closing
+            menu.style.animation = "slideDown 0.3s ease reverse";
+            setTimeout(() => {
+                menu.style.display = "none";
+                menu.style.animation = "";
+            }, 250);
+            arrow.style.transform = "rotate(0deg)";
+        } else {
+            // Animate opening
+            menu.style.display = "block";
+            menu.style.animation = "slideDown 0.3s ease forwards";
+            arrow.style.transform = "rotate(90deg)";
+        }
+    }
+
+    // Enter Key Event
+    document.getElementById("userInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+
+    // Chat Logic connected to Flask
+    async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const chatBox = document.getElementById("chatBox");
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        // Add user message with animation
+        appendMessage(text, 'user-message');
+        input.value = "";
+
+        // Add loading indicator with animation
+        const loadingBubble = appendMessage("Thinking<span class='loading-dots'></span>", 'bot-message');
+        
+        // Add typing animation to input button
+        const sendBtn = document.querySelector('.input-area button');
+        const originalBtnContent = sendBtn.innerHTML; // Save original icon
+        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending';
+        sendBtn.disabled = true;
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await response.json();
+            
+            // Remove loading message
+            if (loadingBubble && loadingBubble.parentNode) {
+                chatBox.removeChild(loadingBubble);
+            }
+            
+            // Add bot response with animation
+            appendMessage(data.response, 'bot-message');
+
+        } catch (error) {
+            if (loadingBubble && loadingBubble.parentNode) {
+                chatBox.removeChild(loadingBubble);
+            }
+            appendMessage("Error: Make sure the Flask server is running!", 'bot-message');
+            console.error(error);
+        } finally {
+            // Restore send button
+            sendBtn.innerHTML = originalBtnContent;
+            sendBtn.disabled = false;
+        }
+    }
+
+    function appendMessage(text, className) {
+        const chatBox = document.getElementById("chatBox");
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "message " + className;
+        msgDiv.innerHTML = text;
+        
+        // FIXED LINE: Append msgDiv, not msgBox
+        chatBox.appendChild(msgDiv); 
+        
+        // Trigger animation (redundant if CSS handles it, but keeps it safe)
+        setTimeout(() => {
+            msgDiv.style.animation = "messageAppear 0.3s ease forwards";
+        }, 10);
+        
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return msgDiv;
+    }
+    
+    // Add hover effect to menu items on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add slight animation to the initial bot message
+        const initialMsg = document.querySelector('.bot-message');
+        if (initialMsg) {
+            setTimeout(() => {
+                initialMsg.style.animation = "messageAppear 0.5s ease forwards";
+            }, 300);
+        }
+        
+        // Add hover effect to all interactive elements
+        const interactiveElements = document.querySelectorAll('.menu a, .dropdown-btn, .input-area button, .username');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+</body>
+</html>

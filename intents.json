@@ -1,0 +1,387 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "hye",
+        "hy",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "how are you",
+        "what's up",
+        "yo",
+        "greetings"
+      ],
+      "responses": [
+        "Hello  How can I help you today?",
+        "Hi there! Ask me about fees, courses, projects, or graduation.",
+        "Hey  I'm your BHU Assistant. How can I assist you?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "talk later",
+        "exit",
+        "quit",
+        "later"
+      ],
+      "responses": [
+        "Goodbye! Have a nice day ",
+        "See you later! Stay safe.",
+        "Bye! Feel free to ask me anything anytime."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thank you so much",
+        "thx",
+        "ty"
+      ],
+      "responses": [
+        "You're welcome!",
+        "No problem ",
+        "Happy to help!"
+      ]
+    },
+    {
+      "tag": "admission_requirements",
+      "patterns": [
+        "how do I get admitted",
+        "admission requirements",
+        "eligibility for admission",
+        "what do I need to get admitted",
+        "how to apply",
+        "requirements for admission"
+      ],
+      "responses": [
+        "Admission into Bingham University requires UTME with the required subjects, O'Level credits including English and Mathematics, and participation in the university’s screening exercise.",
+        "To be admitted, you need a UTME score with the required subjects, O'Level credits including English and Maths, and pass the BHU screening."
+      ]
+    },
+    {
+      "tag": "fee_payment",
+      "patterns": [
+        "how do I pay my fees",
+        "tuition fees",
+        "fee payment process",
+        "school fees",
+        "payment of fees",
+        "how to pay fees",
+        "fee schedule",
+        "online payment"
+      ],
+      "responses": [
+        "You can pay your fees through the BHU portal using Remita or at the designated bank.",
+        "Fees can be paid online via Remita after checking your payment schedule on the portal."
+      ]
+    },
+    {
+      "tag": "fee_schedule",
+      "patterns": [
+        "fee schedule",
+        "when are fees due",
+        "tuition payment schedule",
+        "deadline for fees",
+        "payment dates"
+      ],
+      "responses": [
+        "The fee schedule is published on the BHU student portal.",
+        "Check the portal under Fee Payments for tuition deadlines."
+      ]
+    },
+    {
+      "tag": "courses",
+      "patterns": [
+        "what courses can I take",
+        "course registration",
+        "available courses",
+        "list of courses",
+        "register courses",
+        "show me courses",
+        "what do you offer"
+      ],
+      "responses": [
+        "Bingham University offers programs in Computer Science, Medicine, Law, Accounting, Nursing, Economics, Microbiology, and more.",
+        "Please log in to the student portal to see your department-specific course catalog."
+      ]
+    },
+    {
+      "tag": "compsci_400lvl_courses",
+      "patterns": [
+        "what courses am I offering",
+        "list my courses",
+        "comp sci courses",
+        "computer science courses",
+        "400 level courses",
+        "cmp courses",
+        "csc courses",
+        "credit units for my courses"
+      ],
+      "responses": [
+        "400 Level Computer Science courses include:\n\nCMP 401 – Organization of Programming (3 Units)\nCMP 403 – Software Engineering (2 Units)\nCMP 405 – Computer Graphics (2 Units)\nCMP 407 – Compiler Construction (2 Units)\nCMP 409 – Artificial Intelligence (2 Units)\nCMP 411 – Net-Centric Computing (2 Units)\nCMP 441 – Human Computer Interaction (3 Units)\n\nTotal Units: 16"
+      ]
+    },
+    {
+      "tag": "exam_eligibility",
+      "patterns": [
+        "am I eligible for exams",
+        "exam eligibility",
+        "can I write my exams",
+        "exam requirements"
+      ],
+      "responses": [
+        "Exam eligibility depends on fee payment and course registration.",
+        "Ensure all fees are paid and courses registered to be eligible for exams."
+      ]
+    },
+    {
+      "tag": "results",
+      "patterns": [
+        "my results",
+        "view results",
+        "check my grades",
+        "exam results",
+        "transcript"
+      ],
+      "responses": [
+        "Results can be viewed on the BHU portal under Academics > Results.",
+        "Your transcript is accessible through the student portal."
+      ]
+    },
+    {
+      "tag": "hostel",
+      "patterns": [
+        "hostel reservation",
+        "how to book hostel",
+        "accommodation",
+        "hostel rooms",
+        "reserve hostel"
+      ],
+      "responses": [
+        "Hostel booking is done via the BHU portal under Accommodation.",
+        "You can reserve a hostel room online once accommodation opens."
+      ]
+    },
+    {
+      "tag": "timetable_compsci",
+      "patterns": [
+        "what is the timetable",
+        "show me the timetable",
+        "computer science timetable",
+        "lecture schedule",
+        "when do I have classes",
+        "classes for today",
+        "timetable for 400 level"
+      ],
+      "responses": [
+        " **400 Level Computer Science Timetable**\n\n**MONDAY**\n08:00 - 09:55 | CMP 401 @ Hardware Lab\n12:00 - 01:55 | CMP 421 @ Hardware Lab\n\n**TUESDAY**\n10:00 - 11:55 | CMP 411 @ CMPLH\n\n**WEDNESDAY**\n08:00 - 09:55 | CMP 405 @ CMPLH\n10:00 - 11:55 | CMP 409 @ CMPLH\n01:30 - 03:30 | CMP 403 @ CMPLH\n\n**THURSDAY**\n01:30 - 03:30 | CMP 403 @ CMPLH\n\n**FRIDAY**\n08:00 - 09:55 | CMP 441 @ CMPLH\n\n**Would you like the PDF version?** (Reply 'Send PDF')"
+      ]
+    },
+    {
+      "tag": "timetable_pdf",
+      "patterns": [
+        "send pdf",
+        "yes send pdf",
+        "i want the pdf",
+        "pdf version",
+        "download timetable",
+        "yes pdf"
+      ],
+      "responses": [
+        "Here you go! Click the link below to download:\n\n<a href='/static/timetable.pdf' target='_blank' style='color: #0d6efd; font-weight: bold;'>📥 Download Timetable.pdf</a>"
+      ]
+    },
+    {
+      "tag": "school_hours",
+      "patterns": [
+        "when does school open",
+        "when does school close",
+        "opening hours",
+        "office hours",
+        "when do lectures start"
+      ],
+      "responses": [
+        "Administrative offices operate from 8:00 AM to 4:00 PM, Monday to Friday.",
+        "Lecture times depend on your timetable."
+      ]
+    },
+    {
+      "tag": "contact_info",
+      "patterns": [
+        "contact the school",
+        "school email",
+        "phone number",
+        "support contact"
+      ],
+      "responses": [
+        "You can contact BHU via info@binghamuni.edu.ng.",
+        "Use the student portal or official email channels for support."
+      ]
+    },
+    {
+      "tag": "final_year_project",
+      "patterns": [
+        "final year project",
+        "cmp 499",
+        "project topic",
+        "project supervisor",
+        "project work"
+      ],
+      "responses": [
+        "Final year project (CMP 499) is compulsory for 400 level Computer Science students.",
+        "You must choose an approved topic and work under a supervisor."
+      ]
+    },
+    {
+      "tag": "project_defense",
+      "patterns": [
+        "project defense",
+        "project presentation",
+        "submit project",
+        "project submission"
+      ],
+      "responses": [
+        "Project defense dates are announced by the department.",
+        "Ensure your supervisor approves your work before defense."
+      ]
+    },
+    {
+      "tag": "siwes_it",
+      "patterns": [
+        "siwes",
+        "industrial training",
+        "siwes report",
+        "it defense"
+      ],
+      "responses": [
+        "SIWES reports must be submitted to the department and SIWES coordinator.",
+        "Carry-over SIWES students should complete all documentation."
+      ]
+    },
+    {
+      "tag": "graduation_clearance",
+      "patterns": [
+        "graduation requirements",
+        "final clearance",
+        "sign out",
+        "what do I need to graduate"
+      ],
+      "responses": [
+        "Graduation requires passing all courses, project completion, and full clearance.",
+        "Clearance involves the department, library, bursary, and student affairs."
+      ]
+    },
+    {
+      "tag": "nysc",
+      "patterns": [
+        "nysc",
+        "nysc mobilization",
+        "register for nysc"
+      ],
+      "responses": [
+        "NYSC mobilization is handled by the university after graduation.",
+        "Ensure your records are correct for NYSC upload."
+      ]
+    },
+    {
+      "tag": "cgpa_class",
+      "patterns": [
+        "my cgpa",
+        "degree classification",
+        "first class",
+        "second class upper"
+      ],
+      "responses": [
+        "Your CGPA is calculated from 100 to 400 level courses.",
+        "Degree classes include First Class, Second Class Upper, Lower, and Third Class."
+      ]
+    },
+    {
+      "tag": "course_issues",
+      "patterns": [
+        "course not showing",
+        "missing course",
+        "carry over",
+        "registration problem"
+      ],
+      "responses": [
+        "Report missing or incorrect courses to your level adviser immediately.",
+        "Carry-over courses require departmental approval."
+      ]
+    },
+    {
+      "tag": "career_guidance",
+      "patterns": [
+        "career options",
+        "jobs for computer science",
+        "what can I do after graduation",
+        "tech jobs"
+      ],
+      "responses": [
+        "Career paths include software development, data science, AI, cybersecurity, and postgraduate studies.",
+        "Building real projects and internships improves employability."
+      ]
+    },
+    {
+      "tag": "programming_help",
+      "patterns": [
+        "coding help",
+        "django project",
+        "web development",
+        "software project"
+      ],
+      "responses": [
+        "Focus on clean code, documentation, and solving real problems.",
+        "Common tools include Python, Django, Java, PHP, MySQL, and APIs."
+      ]
+    },
+    {
+      "tag": "lecturer_consultation",
+      "patterns": [
+        "lecturer office hours",
+        "see my lecturer",
+        "meet my supervisor"
+      ],
+      "responses": [
+        "Consultation times are shared by lecturers or posted on notice boards.",
+        "You can schedule meetings with your supervisor during office hours."
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": [
+        "I'm not sure I understood that. Can you rephrase?",
+        "Sorry, I didn’t get that. Try asking about courses, projects, or graduation.",
+        "Hmm  I’m not sure. Please ask in another way."
+      ]
+    },
+    {
+      "tag": "department_hods",
+      "patterns": [
+        "who is the hod",
+        "hod name",
+        "name of computer science hod",
+        "who is the hod of cyber security",
+        "cyber security hod",
+        "computer science hod",
+        "who heads the department",
+        "department head"
+      ],
+      "responses": [
+        "**Computer Science HOD:** Dr. Adamu\n**Cyber Security HOD:** Dr. Adelaye\n\nYou can meet them in their offices at the Departmental Building during office hours."
+      ]
+    }
+  ]
+}
